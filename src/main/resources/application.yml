@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-food-heritage
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/ai_food_heritage?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: aaqq112233
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+jwt:
+  secret: ai-food-heritage-secret-key-for-demo-project-123456
+  expire-hours: 24
+
+file:
+  upload-path: uploads
+  access-path: /uploads/**
+  access-pattern: /uploads/
+
+ai:
+  mock-enabled: false
+  api-key: ${ZHIPU_API_KEY:}
+  api-url: https://open.bigmodel.cn/api/paas/v4/chat/completions
+  model: glm-4.5v
+
+logging:
+  level:
+    com.example.aifoodheritage: info
